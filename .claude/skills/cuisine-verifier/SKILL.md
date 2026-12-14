@@ -17,7 +17,7 @@ sans la sortie qui le prouve.
 | Python 3.13 (Microsoft Store) | OK, **sans pytest** | Tests du script Ciqual en `unittest` (bibliothèque standard), sauf décision contraire |
 | Chromium de Playwright (`ms-playwright/chromium-1254`) | se lance en mode sans fenêtre | Tests e2e possibles ici ; WebKit installé, à confirmer au premier essai |
 | `gh` | connecté (`repo`, `workflow`) | Suivi de la CI et de GitHub Pages |
-| Vrai téléphone, iOS Safari, GrapheneOS | **non disponibles** | Essais par Tom, via `docs/essais/etape-NN.md` |
+| Vrai téléphone, iOS Safari, GrapheneOS | **non disponibles** | Essais par Tom, via `docs/essais/etape-NN.md`, sur son poste personnel avec `pnpm dev --host` (HTTP en réseau local : ni service worker ni installation, à essayer en HTTPS) |
 
 Si un outil change (mise à jour, blocage Defender, proxy), mettre ce tableau à jour.
 

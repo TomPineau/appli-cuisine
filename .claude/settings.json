@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(pnpm.cmd test:*)",
+      "PowerShell(pnpm.cmd typecheck:*)",
+      "PowerShell(pnpm.cmd lint:*)",
+      "PowerShell(pnpm.cmd format:*)",
+      "PowerShell(pnpm.cmd check:*)",
+      "PowerShell(pnpm test:*)",
+      "PowerShell(pnpm typecheck:*)",
+      "PowerShell(pnpm lint:*)",
+      "PowerShell(pnpm format:*)",
+      "PowerShell(pnpm check:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git show:*)",
+      "PowerShell(gh run view:*)",
+      "PowerShell(gh run list:*)",
+      "PowerShell(Select-String:*)",
+      "PowerShell(Select-Object:*)",
+      "PowerShell(ForEach-Object:*)",
+      "PowerShell(pnpm.cmd test *)",
+      "PowerShell(pnpm.cmd typecheck *)",
+      "PowerShell(pnpm.cmd lint *)",
+      "PowerShell(pnpm.cmd format *)",
+      "PowerShell(pnpm.cmd check *)",
+      "PowerShell(gh run view *)",
+      "PowerShell(gh run list *)",
+      "PowerShell(Select-String *)",
+      "PowerShell(Select-Object *)",
+      "PowerShell(ForEach-Object *)"
+    ]
+  }
+}

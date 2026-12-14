@@ -52,7 +52,9 @@ Projet personnel de Tom (data engineer). Réponds en français, de façon concis
 PC Windows d'un client, sans droits admin. Ce qui tourne ici (constaté le 2026-12-14, détail dans
 cuisine-verifier) : Node, `pnpm.cmd`, Vitest, build, Chromium de Playwright, Python 3.13 (sans pytest),
 `gh`. Ce qui ne tourne pas ici : vrai téléphone, iOS, GrapheneOS, installation de la PWA ; ces essais
-passent par le fichier d'essais de l'étape.
+passent par le fichier d'essais de l'étape, que Tom joue sur son poste personnel avec `pnpm dev --host`
+(téléphone sur le même Wi-Fi). En HTTP sur le réseau local, ni service worker ni installation : ces
+essais-là se font en HTTPS (GitHub Pages).
 
 Outils de Claude : PowerShell et les outils intégrés (Read, Grep, Glob, Edit, Write) uniquement, pas de
 Bash. **Une commande par appel**, sans `|`, `;`, `foreach` ni redirection : un enchaînement déclenche une

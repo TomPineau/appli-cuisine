@@ -91,7 +91,14 @@ Puis **s'arrêter** : pas de fusion sur `main` avant la validation de Tom.
 
 ### Fichier d'essais
 
-Il doit se suffire à lui-même : Tom le suit sur son poste personnel ou son téléphone.
+Il doit se suffire à lui-même : Tom le suit sur son poste personnel, qui sert l'appli à son téléphone avec
+`pnpm dev --host` sur le réseau local.
+
+Limite à garder en tête : en HTTP sur une adresse du réseau local (pas `localhost`), le navigateur du
+téléphone ne donne pas de « contexte sécurisé ». Le **service worker**, l'installation de la PWA et
+`crypto.subtle` n'y fonctionnent donc pas. Les essais hors ligne et d'installation se font sur GitHub Pages
+(HTTPS) après la fusion, ou par une autre solution décidée dans l'ADR de déploiement. Le dire dans le fichier
+d'essais quand l'étape touche à ces points.
 
 ````markdown
 # Essais de l'étape N : <titre>
@@ -115,8 +122,11 @@ git pull
 pnpm install
 ```
 ```powershell
-pnpm dev
+pnpm dev --host
 ```
+
+Sur le PC : ouvrir l'adresse `Local` affichée. Sur le téléphone, connecté au même Wi-Fi : ouvrir l'adresse
+`Network` affichée (`http://192.168.x.x:<port>`).
 
 ## Essais
 
