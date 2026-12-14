@@ -48,6 +48,11 @@ indéfiniment.
 - `appli-cuisine-donnees` : uniquement les JSON (structure dans l'ADR 0003). Les contributeurs y sont
   collaborateurs ; personne d'autre que Tom n'écrit dans `appli-cuisine`.
 
+Le dépôt de code reste **public** (décidé par Tom le 2026-12-14) : avec un compte gratuit, GitHub Pages ne
+publie que depuis un dépôt public (vérifié dans la doc GitHub), et le code ne contient aucun secret.
+L'alternative gratuite (code privé et fichiers compilés poussés dans un troisième dépôt public) a été écartée
+pour sa complexité.
+
 Le propriétaire et le nom du dépôt de données sont une **configuration** de l'appli (pas codés en dur dans la
 couche métier), lue par l'implémentation GitHub du repository.
 

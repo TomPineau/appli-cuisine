@@ -187,7 +187,8 @@ Sous-recettes : la quantité utilisée s'exprime en **nombre de parts** de la so
 ## 6. Recherche
 
 - **Disponible** = ingrédients choisis aux étapes de filtre ∪ placard permanent de l'appareil.
-- **Requis** d'une recette = ses ingrédients non facultatifs, sous-recettes **aplaties**.
+- **Requis** d'une recette = ses ingrédients non facultatifs, sous-recettes **aplaties** : la pizza regina
+  demande aussi la farine et la levure de sa pâte (décidé le 2026-12-14).
 - **Manquants** = requis \ disponible. Classement en groupes : 0 manquant (« Réalisable avec ce que tu
   as »), 1, 2 ; au-delà, non affiché. Dès qu'au moins un ingrédient est choisi, une recette doit en utiliser
   au moins un pour apparaître (décidé le 2026-12-14). Dans un groupe : d'abord les recettes qui utilisent le plus
