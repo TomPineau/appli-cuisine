@@ -132,15 +132,22 @@ fruits).
 | `g`, `kg` | masse | × 1, × 1 000 |
 | `ml`, `cl`, `l` | volume | × 1, × 10, × 1 000 ml, puis × `densite_g_ml` de l'ingrédient |
 | `c_soupe`, `c_cafe` | volume | 15 ml, 5 ml, puis × `densite_g_ml` |
-| `pincee` | masse forfaitaire | voir question ouverte (proposé : 0,5 g) |
+| `pincee` | masse forfaitaire | 0,5 g (décidé le 2026-12-14) |
 | `piece` | pièce | × `poids_unite_g` de l'ingrédient |
 
 ### `ciqual/aliments.json`
 
 Produit par le script Python. Par aliment, **pour 100 g** : `code`, `nom`, `groupe`, `energie_kcal`,
-`proteines_g`, `glucides_g`, `sucres_g`, `lipides_g`, `ag_satures_g`, `fibres_g`, `sel_g`. Une valeur
-inconnue dans Ciqual (« - ») vaut `null` ; « traces » et « < x » : voir questions ouvertes. Le fichier porte
+`proteines_g`, `glucides_g`, `sucres_g`, `lipides_g`, `ag_satures_g`, `fibres_g`, `sel_g`. Le fichier porte
 aussi la version de la table Ciqual source.
+
+Valeurs particulières de Ciqual (décidé le 2026-12-14) :
+
+| Notation Ciqual | Sens | Valeur stockée | Effet sur le calcul |
+|---|---|---|---|
+| `-` | Non mesuré | `null` | Le nutriment concerné est **incomplet** pour toute recette qui utilise cet aliment ; les autres nutriments ne sont pas touchés |
+| `traces` | Présent en quantité infime, non chiffrée | `0` | Aucun |
+| `< x` | Mesuré sous la limite de détection : vraie valeur entre 0 et x | `0` | Sous-estimation d'au plus x pour 100 g, convention documentée dans l'appli |
 
 ### `roles.json`
 
@@ -164,10 +171,15 @@ Un login absent est **lecteur**. Renforcement côté GitHub : ADR 0004.
    explicite, jamais de boucle infinie).
 4. Totaux, puis **par part** = total / `n`. Arrondi seulement à l'affichage.
 5. Le résultat porte, par nutriment, sa complétude, et la liste des ingrédients en cause
-   (`{ ingredient, raison }`). L'interface n'affiche **jamais** un total incomplet comme un total juste.
+   (`{ ingredient, raison }`). L'interface n'affiche **jamais** un total incomplet comme un total juste :
+   elle affiche « au moins 650 kcal par part », suivi de la liste des ingrédients en cause et de la raison
+   (décidé le 2026-12-14).
 
-Ingrédients **facultatifs** : jamais comptés comme manquants ; leur prise en compte dans la nutrition est une
-question ouverte (proposé : non comptés, avec la mention « hors ingrédients facultatifs »).
+Ingrédients **facultatifs** : jamais comptés comme manquants, ni dans la nutrition (mention « hors
+ingrédients facultatifs », décidé le 2026-12-14).
+
+Sous-recettes : la quantité utilisée s'exprime en **nombre de parts** de la sous-recette (décidé le
+2026-12-14).
 
 **Quantités affichées** : recalculées pour `n` personnes, arrondies de façon lisible (5 g près au-dessus de
 50 g, 1 g en dessous, fractions ½ ¼ pour les pièces et cuillères).
@@ -177,7 +189,8 @@ question ouverte (proposé : non comptés, avec la mention « hors ingrédients 
 - **Disponible** = ingrédients choisis aux étapes de filtre ∪ placard permanent de l'appareil.
 - **Requis** d'une recette = ses ingrédients non facultatifs, sous-recettes **aplaties**.
 - **Manquants** = requis \ disponible. Classement en groupes : 0 manquant (« Réalisable avec ce que tu
-  as »), 1, 2 ; au-delà, non affiché. Dans un groupe : d'abord les recettes qui utilisent le plus
+  as »), 1, 2 ; au-delà, non affiché. Dès qu'au moins un ingrédient est choisi, une recette doit en utiliser
+  au moins un pour apparaître (décidé le 2026-12-14). Dans un groupe : d'abord les recettes qui utilisent le plus
   d'ingrédients choisis, puis le temps total.
 - Filtres de contexte (temps total maximum, difficulté, matériel) : éliminatoires.
 - Ordre des ingrédients dans une étape : les plus utilisés dans l'index en tête.
@@ -210,5 +223,7 @@ Python 3 local, **bibliothèque standard seulement**, dans `scripts/ciqual/`. So
 (publiée le 2025-11-19, 3 484 aliments, licence Etalab 2.0 : l'appli affiche « Source : Anses, table Ciqual
 2025 »). Formats fournis : XLSX, XLS, XML (pas de CSV) ; valeurs en texte avec virgule décimale, notations
 `-`, `traces`, `< x` (parfois avec un saut de ligne après `<`). Il lit le fichier téléchargé, garde les colonnes utiles, normalise les valeurs (virgule décimale, « traces »,
-« < x », « - ») et écrit `ciqual/aliments.json` trié par code. Tests `unittest` sur un petit extrait
+« < x », « - ») et écrit `ciqual/aliments.json` trié par code. Il affiche un rapport : nombre d'aliments,
+nombre de valeurs `-`, `traces`, `< x` par colonne, et la liste des `< x` avec x ≥ 1 g (là où la convention
+« 0 » pèse le plus), pour que Tom les contrôle. Tests `unittest` sur un petit extrait
 d'exemple. Tom copie le fichier produit dans le dépôt de données et le commite.
