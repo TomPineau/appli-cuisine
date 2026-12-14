@@ -145,7 +145,7 @@ Valeurs particulières de Ciqual (décidé le 2026-12-14) :
 
 | Notation Ciqual | Sens | Valeur stockée | Effet sur le calcul |
 |---|---|---|---|
-| `-` | Non mesuré | `null` | Le nutriment concerné est **incomplet** pour toute recette qui utilise cet aliment ; les autres nutriments ne sont pas touchés |
+| `-` | Non mesuré | `null` | Le nutriment concerné est **incomplet** pour toute recette qui utilise cet aliment ; les autres nutriments ne sont pas touchés (affichage : § 5) |
 | `traces` | Présent en quantité infime, non chiffrée | `0` | Aucun |
 | `< x` | Mesuré sous la limite de détection : vraie valeur entre 0 et x | `0` | Sous-estimation d'au plus x pour 100 g, convention documentée dans l'appli |
 
@@ -172,8 +172,16 @@ Un login absent est **lecteur**. Renforcement côté GitHub : ADR 0004.
 4. Totaux, puis **par part** = total / `n`. Arrondi seulement à l'affichage.
 5. Le résultat porte, par nutriment, sa complétude, et la liste des ingrédients en cause
    (`{ ingredient, raison }`). L'interface n'affiche **jamais** un total incomplet comme un total juste :
-   elle affiche « au moins 650 kcal par part », suivi de la liste des ingrédients en cause et de la raison
-   (décidé le 2026-12-14).
+   (décidé le 2026-12-14) :
+   - énergie, protéines, glucides, lipides : « au moins 650 kcal », suivi d'une ligne visible « Calcul
+     incomplet : <ingrédient> (<raison>) » ;
+   - sucres, AG saturés, fibres, sel : un « ≥ » discret devant la valeur ; le détail s'affiche quand on
+     touche la ligne.
+
+Prévention à la source (décidé le 2026-12-14) : l'écran de mapping classe d'abord les aliments Ciqual
+complets sur nos colonnes et signale ceux qui ont des valeurs inconnues (`-`). Constat sur Ciqual 2025 :
+de 1 à 7 % d'aliments avec `-` selon la colonne, surtout des variétés précises, des produits régionaux et
+des plats préemballés.
 
 Ingrédients **facultatifs** : jamais comptés comme manquants, ni dans la nutrition (mention « hors
 ingrédients facultatifs », décidé le 2026-12-14).
@@ -224,7 +232,7 @@ Python 3 local, **bibliothèque standard seulement**, dans `scripts/ciqual/`. So
 (publiée le 2025-11-19, 3 484 aliments, licence Etalab 2.0 : l'appli affiche « Source : Anses, table Ciqual
 2025 »). Formats fournis : XLSX, XLS, XML (pas de CSV) ; valeurs en texte avec virgule décimale, notations
 `-`, `traces`, `< x` (parfois avec un saut de ligne après `<`). Il lit le fichier téléchargé, garde les colonnes utiles, normalise les valeurs (virgule décimale, « traces »,
-« < x », « - ») et écrit `ciqual/aliments.json` trié par code. Il affiche un rapport : nombre d'aliments,
+« < x », « - ») et écrit `ciqual/aliments.json` trié par code. Il affiche dans la console un rapport (décidé le 2026-12-14) : nombre d'aliments,
 nombre de valeurs `-`, `traces`, `< x` par colonne, et la liste des `< x` avec x ≥ 1 g (là où la convention
 « 0 » pèse le plus), pour que Tom les contrôle. Tests `unittest` sur un petit extrait
 d'exemple. Tom copie le fichier produit dans le dépôt de données et le commite.
