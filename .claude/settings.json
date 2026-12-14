@@ -29,7 +29,11 @@
       "PowerShell(gh run list *)",
       "PowerShell(Select-String *)",
       "PowerShell(Select-Object *)",
-      "PowerShell(ForEach-Object *)"
+      "PowerShell(ForEach-Object *)",
+      "PowerShell(python -m unittest:*)",
+      "PowerShell(python -m unittest *)",
+      "PowerShell(git fetch:*)",
+      "PowerShell(git fetch *)"
     ]
   }
 }
